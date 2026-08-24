@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NivaraConnect | Smart Residential Society & Apartment Management Platform</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Liquid Flowing Golden-White Canvas Background -->
+    <canvas id="fluid-canvas"></canvas>
+    
+    <!-- Ambient Golden Sunrise Glow Orbs -->
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+    <div class="ambient-glow glow-3"></div>
+
+    <!-- Navigation Bar with Reinforced Frosted Glass Contrast -->
+    <header class="navbar-wrapper" id="navbar">
+        <nav class="navbar-container">
+            <!-- Brand Logo -->
+            <a href="#home" class="nav-brand">
+                <div class="brand-crest">
+                    <i class="fa-solid fa-building-user"></i>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">NIVARA<span class="golden-gradient-text">CONNECT</span></span>
+                    <span class="brand-tagline">SMART SOCIETY PLATFORM</span>
+                </div>
+            </a>
+
+            <!-- Navigation Links -->
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="nav-link active"><span class="link-hover-dot"></span>Home</a></li>
+                <li><a href="#about" class="nav-link"><span class="link-hover-dot"></span>About</a></li>
+                <li><a href="#apartments" class="nav-link"><span class="link-hover-dot"></span>Apartments</a></li>
+                <li><a href="#features" class="nav-link"><span class="link-hover-dot"></span>Features</a></li>
+                <li><a href="#community" class="nav-link"><span class="link-hover-dot"></span>Community</a></li>
+                <li><a href="#services" class="nav-link"><span class="link-hover-dot"></span>Services</a></li>
+                <li><a href="#contact" class="nav-link"><span class="link-hover-dot"></span>Contact</a></li>
+            </ul>
+
+            <!-- Nav Actions (Bell & Login) -->
+            <div class="nav-actions">
+                <!-- Notification Bell -->
+                <div class="notification-wrapper">
+                    <button class="icon-btn" id="notifBtn" aria-label="Notifications" title="Live Society Alerts">
+                        <i class="fa-solid fa-bell"></i>
+                        <span class="pulse-badge">3</span>
+                    </button>
+                    <!-- Notification Dropdown -->
+                    <div class="notif-dropdown" id="notifDropdown">
+                        <div class="notif-header">
+                            <h4>Society Notice Board</h4>
+                            <span class="notif-count">3 New Notices</span>
+                        </div>
+                        <ul class="notif-list">
+                            <li class="notif-item unread">
+                                <div class="notif-icon security"><i class="fa-solid fa-shield-halved"></i></div>
+                                <div class="notif-info">
+                                    <p class="notif-title">Visitor Entry Approved</p>
+                                    <p class="notif-desc">Delivery partner cleared at Gate 1 for Flat A-402.</p>
+                                    <span class="notif-time">Just now</span>
+                                </div>
+                            </li>
+                            <li class="notif-item unread">
+                                <div class="notif-icon complaint"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                                <div class="notif-info">
+                                    <p class="notif-title">Complaint Resolved (#CMP-204)</p>
+                                    <p class="notif-desc">Elevator 3 maintenance completed by Admin.</p>
+                                    <span class="notif-time">45 mins ago</span>
+                                </div>
+                            </li>
+                            <li class="notif-item unread">
+                                <div class="notif-icon notice"><i class="fa-solid fa-bullhorn"></i></div>
+                                <div class="notif-info">
+                                    <p class="notif-title">Annual General Meeting Notice</p>
+                                    <p class="notif-desc">Admin circular regarding solar installation agenda.</p>
+                                    <span class="notif-time">3 hours ago</span>
+                                </div>
+                            </li>
+                        </ul>
+                        <div class="notif-footer">
+                            <a href="#features" onclick="showQuickAction('Opening Full Digital Notice Archive...')">View All Notices <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Login Button -->
+                <button class="btn-golden-login" id="loginBtn" title="Access Resident, Admin or Guard Console">
+                    <span class="btn-text"><i class="fa-solid fa-arrow-right-to-bracket"></i> Login</span>
+                    <span class="btn-shimmer"></span>
+                </button>
+
+                <!-- Mobile Menu Toggle -->
+                <button class="hamburger-menu" id="hamburgerBtn" aria-label="Toggle Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section" id="home">
+            <div class="hero-content">
+                <div class="badge-pill">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>Centralized Smart Society Management Ecosystem</span>
+                </div>
+                
+                <h1 class="hero-headline">
+                    Bridging <span class="golden-gradient-text">Apartment Owners</span>, <br>
+                    Administrators & Security
+                </h1>
+                
+                <p class="hero-subtext">
+                    NivaraConnect replaces obsolete paper registers, scattered messaging groups, and delayed complaint handling with a unified, transparent digital management hub.
+                </p>
+
+                <div class="hero-cta-group">
+                    <button class="btn-primary-golden" onclick="openLoginModal()">
+                        <span>Access Society Portal</span>
+                        <i class="fa-solid fa-arrow-right-long"></i>
+                    </button>
+                    <a href="#features" class="btn-secondary-glass">
+                        <i class="fa-solid fa-circle-play"></i>
+                        <span>Explore System Modules</span>
+                    </a>
+                </div>
+
+                <!-- Live Ecosystem Metrics -->
+                <div class="hero-metrics-glass">
+                    <div class="metric-item">
+                        <h3 class="metric-number" data-target="100">0</h3>
+                        <p class="metric-label">% Paperless Operations</p>
+                    </div>
+                    <div class="metric-divider"></div>
+                    <div class="metric-item">
+                        <h3 class="metric-number" data-target="3">0</h3>
+                        <p class="metric-label">Unified Portals (Owner • Admin • Guard)</p>
+                    </div>
+                    <div class="metric-divider"></div>
+                    <div class="metric-item">
+                        <h3 class="metric-number" data-target="99.8">0</h3>
+                        <p class="metric-label">% Complaint Resolution SLA</p>
+                    </div>
+                    <div class="metric-divider"></div>
+                    <div class="metric-item">
+                        <h3 class="metric-number" data-target="24">0</h3>
+                        <p class="metric-label">/7 Instant SOS Emergency Alert</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Floating Quick Service Dock for Society Operations -->
+            <div class="quick-dock">
+                <div class="dock-item" onclick="openComplaintModal()">
+                    <i class="fa-solid fa-file-circle-plus"></i>
+                    <span>Lodge Complaint</span>
+                </div>
+                <div class="dock-item" onclick="openVisitorModal()">
+                    <i class="fa-solid fa-qrcode"></i>
+                    <span>Visitor QR Pass</span>
+                </div>
+                <div class="dock-item" onclick="showQuickAction('Admin Circular: Water tank maintenance scheduled for Friday')">
+                    <i class="fa-solid fa-bullhorn"></i>
+                    <span>Notice Board</span>
+                </div>
+                <div class="dock-item sos-dock" onclick="triggerSOS()">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span>SOS Emergency</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section (Why NivaraConnect) -->
+        <section class="about-section" id="about">
+            <div class="section-container">
+                <div class="section-header text-center">
+                    <span class="section-subtitle">THE CONNECTIVITY REVOLUTION</span>
+                    <h2 class="section-title">Why Housing Societies Choose <span class="golden-gradient-text">NivaraConnect</span></h2>
+                    <div class="golden-separator"></div>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-visual-card">
+                        <div class="visual-badge">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>Replacing Traditional Logbooks</span>
+                        </div>
+                        <div class="curated-image-holder">
+                            <div class="stakeholder-triad">
+                                <div class="triad-node node-admin">
+                                    <i class="fa-solid fa-user-tie"></i>
+                                    <span>Society Admin</span>
+                                </div>
+                                <div class="triad-center-shield">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                    <small>NivaraConnect Hub</small>
+                                </div>
+                                <div class="triad-node node-owner">
+                                    <i class="fa-solid fa-house-user"></i>
+                                    <span>Flat Owners</span>
+                                </div>
+                                <div class="triad-node node-guard">
+                                    <i class="fa-solid fa-user-shield"></i>
+                                    <span>Gate Security</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="floating-quote-card">
+                            <i class="fa-solid fa-quote-left quote-icon"></i>
+                            <p>“No more lost complaint chits or disorganized WhatsApp groups. NivaraConnect gives complete transparency to both owners and committee members.”</p>
+                            <span class="quote-author">— Resident Welfare Association (RWA)</span>
+                        </div>
+                    </div>
+
+                    <div class="about-details">
+                        <h3 class="about-heading">Transforming Society Administration into an Effortless Digital Experience</h3>
+                        <p class="about-description">
+                            Traditional housing societies suffer from communication gaps, lost complaint records, and unmonitored visitor logs. NivaraConnect brings structured, role-based workflows for owners, tenants, committee secretaries, and gatekeepers.
+                        </p>
+
+                        <div class="about-pillars">
+                            <div class="pillar-card">
+                                <div class="pillar-icon"><i class="fa-solid fa-id-card"></i></div>
+                                <div class="pillar-text">
+                                    <h4>Unique Apartment Digital Accounts</h4>
+                                    <p>Flat-wise profiles to manage family members, vehicle registrations, and tenant occupancy history effortlessly.</p>
+                                </div>
+                            </div>
+                            <div class="pillar-card">
+                                <div class="pillar-icon"><i class="fa-solid fa-list-check"></i></div>
+                                <div class="pillar-text">
+                                    <h4>Transparent Complaint Resolution Tracking</h4>
+                                    <p>Submit tickets with photos, track live status (Pending &rarr; In-Progress &rarr; Resolved), and view admin action logs.</p>
+                                </div>
+                            </div>
+                            <div class="pillar-card">
+                                <div class="pillar-icon"><i class="fa-solid fa-qrcode"></i></div>
+                                <div class="pillar-text">
+                                    <h4>Digital QR Visitor Management & SOS</h4>
+                                    <p>Pre-approve guests via WhatsApp QR codes and dispatch instant emergency alerts to the guard desk in 1-tap.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Apartments Information / Unit & Enclave Management Section -->
+        <section class="apartments-section" id="apartments">
+            <div class="section-container">
+                <div class="section-header text-center">
+                    <span class="section-subtitle">APARTMENT & OCCUPANCY REGISTRY</span>
+                    <h2 class="section-title">Apartment Enclaves & <span class="golden-gradient-text">Unit Records</span></h2>
+                    <p class="section-intro">
+                        Centralized repository managing apartment configurations, owner vs tenant occupancy status, parking allocations, and automated maintenance records.
+                    </p>
+                    <div class="golden-separator"></div>
+                </div>
+
+                <!-- Apartment Category Filter -->
+                <div class="filter-tabs">
+                    <button class="filter-btn active" data-filter="all">All Wings & Towers</button>
+                    <button class="filter-btn" data-filter="tower-a">Tower A (Sunrise Wing)</button>
+                    <button class="filter-btn" data-filter="tower-b">Tower B (Horizon Wing)</button>
+                    <button class="filter-btn" data-filter="tower-c">Tower C (Parkside Wing)</button>
+                    <button class="filter-btn" data-filter="penthouses">Sky Penthouses</button>
+                </div>
+
+                <!-- Apartment Cards Grid -->
+                <div class="apartments-grid">
+                    <!-- Unit 1 -->
+                    <div class="apt-card" data-category="tower-a">
+                        <div class="apt-badge">Tower A • 3 BHK Luxury</div>
+                        <div class="apt-banner grand-bg">
+                            <div class="apt-overlay-gradient"></div>
+                            <div class="apt-view-tag"><i class="fa-solid fa-user-check"></i> Owner Occupied</div>
+                        </div>
+                        <div class="apt-body">
+                            <div class="apt-header-row">
+                                <h3 class="apt-name">Apartment Suite A-802</h3>
+                                <span class="apt-status available">Registered</span>
+                            </div>
+                            <p class="apt-desc">3 BHK Suite with assigned 2-vehicle parking, smart ANPR tag, and active committee representation.</p>
+                            
+                            <div class="apt-specs">
+                                <div class="spec-box">
+                                    <i class="fa-solid fa-users"></i>
+                                    <span>4 Family Members</span>
+                                </div>
+                                <div class="spec-box">
+                                    <i class="fa-solid fa-car"></i>
+                                    <span>Slot P1-42 (EV)</span>
+                                </div>
+                                <div class="spec-box">
+                                    <i class="fa-solid fa-receipt"></i>
+                                    <span>Dues: Up to Date</span>
+                                </div>
+                                <div class="spec-box">
+                                    <i class="fa-solid fa-shield-check"></i>
+                                    <span>QR Pass: Active</span>
+                                </div>
+                            </div>
+
+                            <div class="apt-footer">
+                                <div class="apt-price">
+                                    <span class="price-prefix">Unit ID</span>
+                                    <span class="price-val">NIV-TOWA-0802</span>
+                                </div>
+                                <button class="btn-apt-detail" onclick="openAptModal('Apartment Suite A-802', '3 BHK • 1,850 Sq. Ft.', 'Tower A • 8th Floor', 'Assigned Slot P1-42, Optical Fiber Hub, Biometric Keyless Access, Digital Maintenance Ledger')">
+                                    <span>Unit Details</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Unit 2 -->
+                    <div class="apt-card" data-category="tower-b">
+                        <div class="apt-badge">Tower B • 2 BHK Modern</div>
+                        <div class="apt-banner classic-bg">
+                            <div class="apt-overlay-gradient"></div>
+                            <div class="apt-view-tag"><i class="fa-solid fa-id-badge"></i> Tenant Verified</div>
+                        </div>
+                        <div class="apt-body">
+                            <div class="apt-header-row">
+                                <h3 class="apt-name">Apartment Suite B-405</h3>
+                                <span class="apt-status reserved">Tenant Active</span>
+                            </div>
+                            <p class="apt-desc">2 BHK Suite with digital police verification records and society NOC stored securely in the admin vault.</p>
+                            
+                            <div class="apt-specs">
+                                <div class="spec-box">
+                                    <i class="fa-solid fa-users"></i>
+                                    <span>2 Residents</span>
+                                </div>
+                                <div class="spec-box">
+                                    <i class="fa-solid fa-car"></i>
+                                    <span>Slot P2-18</span>
+                                </div>
+                                <div class="spec-box">
+                                    <i class="fa-solid fa-file-contract"></i>
+                                    <span>NOC: Verified</span>
+                                </div>
+                                <div class="spec-box">
+                                    <i class="fa-solid fa-bolt"></i>
+                                    <span>Sub-meter: Active</span>
+                                </div>
+                            </div>
+
+                            <div class="apt-footer">
+                                <div class="apt-price">
+                                    <span class="price-prefix">Unit ID</span>
+                                    <span class="price-val">NIV-TOWB-0405</span>
+                                </div>
+                                <button class="btn-apt-detail" onclick="openAptModal('Apartment Suite B-405', '2 BHK • 1,320 Sq. Ft.', 'Tower B • 4th Floor', 'Tenant Agreement On File, 1 Covered Parking, Smart Meter Telemetry, Verified Gate Access')">
+                                    <span>Unit Details</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Unit 3 -->
+                    <div class="apt-card" data-category="tower-c">
+                        <div class="apt-badge">Tower C • 3 BHK Premium</div>
+                        <div class="apt-banner grand-bg">
+                            <div class="apt-overlay-gradient"></div>
+                            <div class="apt-view-tag"><i class="fa-solid fa-house-chimney"></i> Owner Occupied</div>
+                        </div>
+                        <div class="apt-body">
+                            <div class="apt-header-row">
+                                <h3 class="apt-name">Apartment Suite C-1102</h3>
+                                <span class="apt-status available">Registered</span>
+                            </div>
+                            <p class="apt-desc">Park-facing 3 BHK residence with solar rooftop power sharing and smart domestic staff attendance tracking.</p>
+                            
+                            <div class="apt-specs">
+                                <div class="spec-box">
+                                    <i class="fa-solid fa-users"></i>
+                                    <span>5 Family Members</span>
+                                </div>
+                                <div class="spec-box">
+                                    <i class="fa-solid fa-car"></i>
+                                    <span>Slots P1-09 & 10</span>
+                                </div>
+                                <div class="spec-box">
+                                    <i class="fa-solid fa-user-gear"></i>
+                                    <span>Staff: 1 Maid Tag</span>
+                                </div>
+                                <div class="spec-box">
+                                    <i class="fa-solid fa-bell"></i>
+                                    <span>SOS: Enabled</span>
+                                </div>
+                            </div>
+
+                            <div class="apt-footer">
+                                <div class="apt-price">
+                                    <span class="price-prefix">Unit ID</span>
+                                    <span class="price-val">NIV-TOWC-1102</span>
+                                </div>
+                                <button class="btn-apt-detail" onclick="openAptModal('Apartment Suite C-1102', '3 BHK • 1,980 Sq. Ft.', 'Tower C • 11th Floor', 'Dual Parking Bay, Smart Solar Feed, Domestic Helper Pass Tagged, SOS Direct Terminal')">
+                                    <span>Unit Details</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Unit 4 -->
+                    <div class="apt-card" data-category="penthouses">
+                        <div class="apt-badge">Tower A • Sky Penthouse</div>
+                        <div class="apt-banner pent-bg">
+                            <div class="apt-overlay-gradient"></div>
+                            <div class="apt-view-tag"><i class="fa-solid fa-crown"></i> Penthouse Suite</div>
+                        </div>
+                        <div class="apt-body">
+                            <div class="apt-header-row">
+                                <h3 class="apt-name">The Crown Sky Duplex PH-01</h3>
+                                <span class="apt-status waitlist">Executive Unit</span>
+                            </div>
+                            <p class="apt-desc">Duplex penthouse with private terrace lounge, EV supercharger slot, and direct emergency intercom to control room.</p>
+                            
+                            <div class="apt-specs">
+                                <div class="spec-box">
+                                    <i class="fa-solid fa-users"></i>
+                                    <span>4 Family Members</span>
+                                </div>
+                                <div class="spec-box">
+                                    <i class="fa-solid fa-car"></i>
+                                    <span>3 Covered Lots</span>
+                                </div>
+                                <div class="spec-box">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                    <span>Priority Desk</span>
+                                </div>
+                                <div class="spec-box">
+                                    <i class="fa-solid fa-wifi"></i>
+                                    <span>IoT Connected</span>
+                                </div>
+                            </div>
+
+                            <div class="apt-footer">
+                                <div class="apt-price">
+                                    <span class="price-prefix">Unit ID</span>
+                                    <span class="price-val">NIV-TOWA-PH01</span>
+                                </div>
+                                <button class="btn-apt-detail" onclick="openAptModal('The Crown Sky Duplex PH-01', '4.5 BHK • 4,200 Sq. Ft.', 'Tower A • Top Floors 19-20', 'Terrace Garden, Direct Biometric Elevator, 3 EV Charging Points, Priority Maintenance Desk')">
+                                    <span>Unit Details</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section (Aligned with PDF Synopsis) -->
+        <section class="features-section" id="features">
+            <div class="section-container">
+                <div class="section-header text-center">
+                    <span class="section-subtitle">CORE SYSTEM MODULES</span>
+                    <h2 class="section-title">Built for Modern <span class="golden-gradient-text">Gated Communities</span></h2>
+                    <p class="section-intro">Engineered to eliminate administrative friction, secure premises, and connect every resident to the management committee in real time.</p>
+                    <div class="golden-separator"></div>
+                </div>
+
+                <div class="features-grid">
+                    <!-- Feature 1: Digital Visitor Entry -->
+                    <div class="feature-card interactive-tilt">
+                        <div class="feature-icon-wrapper">
+                            <i class="fa-solid fa-qrcode"></i>
+                        </div>
+                        <h3 class="feature-title">Digital Visitor & QR Entry</h3>
+                        <p class="feature-desc">Replaces paper gate registers. Security personnel record guest entries via QR code scans or quick digital entry with instant resident push notifications.</p>
+                        <div class="feature-corner-glow"></div>
+                    </div>
+
+                    <!-- Feature 2: Online Complaints -->
+                    <div class="feature-card interactive-tilt">
+                        <div class="feature-icon-wrapper">
+                            <i class="fa-solid fa-clipboard-list"></i>
+                        </div>
+                        <h3 class="feature-title">Complaint Registration & Tracking</h3>
+                        <p class="feature-desc">Residents log maintenance issues (plumbing, electrical, lifts) with photo attachments, tracking real-time status updates from Open to Resolved.</p>
+                        <div class="feature-corner-glow"></div>
+                    </div>
+
+                    <!-- Feature 3: Centralized Admin Dashboard -->
+                    <div class="feature-card interactive-tilt">
+                        <div class="feature-icon-wrapper">
+                            <i class="fa-solid fa-chart-pie"></i>
+                        </div>
+                        <h3 class="feature-title">Centralized Admin Dashboard</h3>
+                        <p class="feature-desc">Provides society secretaries and committees with live telemetry over pending complaints, resident records, staff logs, and society finances.</p>
+                        <div class="feature-corner-glow"></div>
+                    </div>
+
+                    <!-- Feature 4: Instant Notices & Circulars -->
+                    <div class="feature-card interactive-tilt">
+                        <div class="feature-icon-wrapper">
+                            <i class="fa-solid fa-bullhorn"></i>
+                        </div>
+                        <h3 class="feature-title">Digital Notice Board & Circulars</h3>
+                        <p class="feature-desc">Instant broadcast of society meetings, water cut-off schedules, festival notices, and AGM agendas directly to every resident's device.</p>
+                        <div class="feature-corner-glow"></div>
+                    </div>
+
+                    <!-- Feature 5: Emergency SOS Siren -->
+                    <div class="feature-card interactive-tilt">
+                        <div class="feature-icon-wrapper">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        </div>
+                        <h3 class="feature-title">Instant SOS Emergency Alerts</h3>
+                        <p class="feature-desc">One-touch panic button transmitting immediate distress signals (Medical, Fire, Security) to the main gate guard room and emergency contacts.</p>
+                        <div class="feature-corner-glow"></div>
+                    </div>
+
+                    <!-- Feature 6: Resident & Family Directory -->
+                    <div class="feature-card interactive-tilt">
+                        <div class="feature-icon-wrapper">
+                            <i class="fa-solid fa-id-card-clip"></i>
+                        </div>
+                        <h3 class="feature-title">Digitized Apartment Records</h3>
+                        <p class="feature-desc">Maintains structured databases of flat owners, authorized tenants, family members, vehicle registration numbers, and domestic staff passes.</p>
+                        <div class="feature-corner-glow"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Community Section -->
+        <section class="community-section" id="community">
+            <div class="section-container">
+                <div class="community-wrapper">
+                    <div class="community-header">
+                        <span class="section-subtitle">TRANSPARENT NEIGHBORHOOD LIVING</span>
+                        <h2 class="section-title">A Connected, <span class="golden-gradient-text">Vibrant Community</span></h2>
+                        <p class="section-intro">Foster healthy communication between neighbors and committee members through digital society polls, cultural committees, and wellness groups.</p>
+                    </div>
+
+                    <div class="community-cards-row">
+                        <div class="comm-card">
+                            <div class="comm-icon"><i class="fa-solid fa-check-to-slot"></i></div>
+                            <h4>E-Voting & AGM Polls</h4>
+                            <p>Participate in democratic society decisions, budget approvals, and maintenance proposals transparently online.</p>
+                            <span class="comm-tag">Democratic Governance</span>
+                        </div>
+                        <div class="comm-card active-card">
+                            <div class="comm-icon"><i class="fa-solid fa-champagne-glasses"></i></div>
+                            <h4>Society Events & Galas</h4>
+                            <p>Celebrate festivals, clubhouse mixers, sports tournaments, and holiday gatherings seamlessly coordinated by the RWA.</p>
+                            <span class="comm-tag highlight">Upcoming: Annual Diwali Gala</span>
+                        </div>
+                        <div class="comm-card">
+                            <div class="comm-icon"><i class="fa-solid fa-comments"></i></div>
+                            <h4>Resident Forum</h4>
+                            <p>Dedicated channels for classifieds, carpooling, book swaps, and community discussions without spam.</p>
+                            <span class="comm-tag">Verified Owners Only</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="services-section" id="services">
+            <div class="section-container">
+                <div class="section-header text-center">
+                    <span class="section-subtitle">ON-DEMAND ESTATE UTILITIES</span>
+                    <h2 class="section-title">Society Facilities & <span class="golden-gradient-text">Services</span></h2>
+                    <div class="golden-separator"></div>
+                </div>
+
+                <div class="services-row">
+                    <div class="service-box">
+                        <div class="service-icon"><i class="fa-solid fa-calendar-check"></i></div>
+                        <h3>Facility & Turf Booking</h3>
+                        <p>Instant reservation for clubhouse banquets, tennis courts, rooftop BBQ decks, and conference suites.</p>
+                    </div>
+                    <div class="service-box">
+                        <div class="service-icon"><i class="fa-solid fa-credit-card"></i></div>
+                        <h3>Online Maintenance Dues</h3>
+                        <p>Automated monthly bill generation with digital receipts, breakdown logs, and payment gateway support.</p>
+                    </div>
+                    <div class="service-box">
+                        <div class="service-icon"><i class="fa-solid fa-boxes-packing"></i></div>
+                        <h3>Parcel Vault Storage</h3>
+                        <p>Contactless parcel delivery lockers with one-time verification passcode to prevent misplaced packages.</p>
+                    </div>
+                    <div class="service-box">
+                        <div class="service-icon"><i class="fa-solid fa-wrench"></i></div>
+                        <h3>Society Handymen</h3>
+                        <p>Verified on-campus electricians, plumbers, and elevator engineers dispatched via digital service requests.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact & Admin Connect Section -->
+        <section class="contact-section" id="contact">
+            <div class="section-container">
+                <div class="contact-layout">
+                    <!-- Left: Society Office Details -->
+                    <div class="contact-info-panel">
+                        <div class="badge-pill mini-badge">
+                            <i class="fa-solid fa-headset"></i>
+                            <span>Admin & Helpdesk Connect</span>
+                        </div>
+                        <h2 class="contact-panel-title">Get in Touch with <br><span class="golden-gradient-text">Society Management</span></h2>
+                        <p class="contact-panel-desc">
+                            Have questions regarding apartment onboarding, committee resolutions, or security protocols? Connect directly with the NivaraConnect administration desk.
+                        </p>
+
+                        <div class="contact-cards-list">
+                            <div class="contact-detail-card">
+                                <div class="card-icon-gold"><i class="fa-solid fa-location-dot"></i></div>
+                                <div class="card-info">
+                                    <span class="label">Society Management Office</span>
+                                    <p class="value">Executive Block, Ground Floor, Nivara Heights Enclave</p>
+                                </div>
+                            </div>
+
+                            <div class="contact-detail-card">
+                                <div class="card-icon-gold"><i class="fa-solid fa-phone-volume"></i></div>
+                                <div class="card-info">
+                                    <span class="label">Secretary & Admin Helpline</span>
+                                    <p class="value">+91 (020) 2456-7890 / +91 98765 43210</p>
+                                </div>
+                            </div>
+
+                            <div class="contact-detail-card">
+                                <div class="card-icon-gold"><i class="fa-solid fa-envelope-open-text"></i></div>
+                                <div class="card-info">
+                                    <span class="label">Official Society Email</span>
+                                    <p class="value">admin@nivaraconnect.org</p>
+                                </div>
+                            </div>
+
+                            <div class="contact-detail-card">
+                                <div class="card-icon-gold"><i class="fa-solid fa-shield-halved"></i></div>
+                                <div class="card-info">
+                                    <span class="label">Main Gate Security Desk</span>
+                                    <p class="value">Gate 1 & Gate 2: Intercom Ext 101 / 102 (24/7 Active)</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="social-channels">
+                            <span>Resident Channels:</span>
+                            <div class="social-icons">
+                                <a href="#contact" class="social-link" title="WhatsApp Community"><i class="fa-brands fa-whatsapp"></i></a>
+                                <a href="#contact" class="social-link" title="Telegram Notice Channel"><i class="fa-brands fa-telegram"></i></a>
+                                <a href="#contact" class="social-link" title="Email Broadcast"><i class="fa-solid fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Interactive Dynamic Helpdesk Form -->
+                    <div class="contact-form-panel">
+                        <div class="form-glass-card">
+                            <div class="form-header">
+                                <h3>Direct Secretary & Admin Inquiry Desk</h3>
+                                <p>Submit maintenance queries, NOC requests, or committee feedback</p>
+                            </div>
+
+                            <form id="contactForm" onsubmit="handleFormSubmit(event)">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="fullName">Resident / Owner Name</label>
+                                        <div class="input-container">
+                                            <i class="fa-regular fa-user"></i>
+                                            <input type="text" id="fullName" placeholder="e.g. Rajesh Sharma" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="flatNo">Apartment / Flat No.</label>
+                                        <div class="input-container">
+                                            <i class="fa-solid fa-building"></i>
+                                            <input type="text" id="flatNo" placeholder="e.g. Tower A - Flat 802" required>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="phone">Mobile Number</label>
+                                        <div class="input-container">
+                                            <i class="fa-solid fa-phone"></i>
+                                            <input type="tel" id="phone" placeholder="+91 98765 43210" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="inquiryType">Inquiry Category</label>
+                                        <div class="input-container">
+                                            <i class="fa-solid fa-list-check"></i>
+                                            <select id="inquiryType">
+                                                <option value="maintenance">Maintenance / Repair Request</option>
+                                                <option value="noc">Tenant NOC / Verification</option>
+                                                <option value="parking">Parking Slot Allocation</option>
+                                                <option value="billing">Maintenance Dues Query</option>
+                                                <option value="general">General Society Suggestion</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="message">Detailed Request / Concern</label>
+                                    <div class="input-container">
+                                        <i class="fa-regular fa-message textarea-icon"></i>
+                                        <textarea id="message" rows="4" placeholder="Describe your request or issue in detail for the Society Administrator..." required></textarea>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn-submit-golden" id="submitBtn">
+                                    <span class="btn-text">Transmit to Management Office</span>
+                                    <i class="fa-solid fa-paper-plane"></i>
+                                    <span class="btn-shine"></span>
+                                </button>
+                                
+                                <div class="form-status" id="formStatus"></div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-top-golden-line"></div>
+        <div class="section-container footer-content">
+            <div class="footer-col-brand">
+                <div class="brand-crest">
+                    <i class="fa-solid fa-building-user"></i>
+                </div>
+                <h3>NIVARA<span class="golden-gradient-text">CONNECT</span></h3>
+                <p>A smart, secure, and centralized society management platform designed to eliminate paperwork, streamline operations, and enhance community living.</p>
+                <div class="iso-seal">
+                    <i class="fa-solid fa-shield-halved"></i> Community Engagement Project
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Navigation</h4>
+                <ul>
+                    <li><a href="#home">Home Portal</a></li>
+                    <li><a href="#about">About NivaraConnect</a></li>
+                    <li><a href="#apartments">Apartment Records</a></li>
+                    <li><a href="#features">System Features</a></li>
+                    <li><a href="#community">Community Hub</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Portal Modules</h4>
+                <ul>
+                    <li><a href="#login" onclick="openLoginModal()">Resident Login</a></li>
+                    <li><a href="#login" onclick="openLoginModal('admin')">Admin Dashboard</a></li>
+                    <li><a href="#login" onclick="openLoginModal('security')">Guard Gate Console</a></li>
+                    <li><a href="#features" onclick="openComplaintModal()">Lodge Complaint</a></li>
+                    <li><a href="#features" onclick="openVisitorModal()">Visitor QR Pass</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Emergency Control Room</h4>
+                <div class="footer-emergency-badge">
+                    <i class="fa-solid fa-headset"></i>
+                    <div>
+                        <span class="em-title">24/7 Guard Intercom</span>
+                        <span class="em-num">Gate 1: Ext 101 • Gate 2: Ext 102</span>
+                    </div>
+                </div>
+                <p class="footer-subtext">Immediate on-site response for Medical Emergencies, Fire Alarms, and Gate Clearances.</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="section-container footer-bottom-inner">
+                <p>© 2026-27 NivaraConnect Smart Society Platform. Department of CSE, P. R. Pote Patil College of Engineering & Management.</p>
+                <div class="footer-legal-links">
+                    <a href="#">Society Bye-Laws</a>
+                    <span>•</span>
+                    <a href="#">Privacy Policy</a>
+                    <span>•</span>
+                    <a href="#">Security Protocol</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Role-Based Login Modal -->
+    <div class="modal-backdrop" id="loginModal">
+        <div class="modal-container login-modal-box">
+            <button class="modal-close-btn" id="closeLoginBtn"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header">
+                <div class="modal-crest"><i class="fa-solid fa-building-user"></i></div>
+                <h3 class="modal-title">NivaraConnect Access Portal</h3>
+                <p class="modal-desc">Select your portal authorization role</p>
+            </div>
+
+            <!-- Role Selector -->
+            <div class="role-selector">
+                <button class="role-tab active" data-role="resident"><i class="fa-solid fa-house-user"></i> Resident / Owner</button>
+                <button class="role-tab" data-role="admin"><i class="fa-solid fa-user-tie"></i> Society Admin</button>
+                <button class="role-tab" data-role="security"><i class="fa-solid fa-shield-halved"></i> Guard Gate</button>
+            </div>
+
+            <form class="login-form" onsubmit="handleLoginSubmit(event)">
+                <div class="form-group" id="loginField1">
+                    <label id="loginLabel1">Apartment / Flat Number</label>
+                    <div class="input-container">
+                        <i class="fa-solid fa-building" id="loginIcon1"></i>
+                        <input type="text" id="loginInput1" placeholder="e.g. Tower A - 802" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Access Password / Security PIN</label>
+                    <div class="input-container">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" placeholder="••••••••••••" required>
+                    </div>
+                </div>
+
+                <div class="login-helpers">
+                    <label class="remember-me">
+                        <input type="checkbox" checked>
+                        <span>Remember Device</span>
+                    </label>
+                    <a href="#forgot" class="forgot-link" onclick="showToast('Password reset link sent to registered owner phone.')">Forgot PIN?</a>
+                </div>
+
+                <button type="submit" class="btn-submit-golden">
+                    <span>Enter Centralized Portal</span>
+                    <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Apartment Detail Modal -->
+    <div class="modal-backdrop" id="aptModal">
+        <div class="modal-container apt-detail-box">
+            <button class="modal-close-btn" id="closeAptBtn"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header text-left">
+                <div class="badge-pill mini-badge"><i class="fa-solid fa-building-shield"></i> Unit Master Record</div>
+                <h3 class="modal-title" id="aptModalTitle">Apartment Suite A-802</h3>
+                <p class="modal-desc" id="aptModalLocation">Tower A • 8th Floor</p>
+            </div>
+            <div class="apt-modal-body">
+                <div class="modal-spec-grid">
+                    <div class="m-spec">
+                        <span class="m-label">Configuration</span>
+                        <h4 id="aptModalSize">3 BHK • 1,850 Sq. Ft.</h4>
+                    </div>
+                    <div class="m-spec">
+                        <span class="m-label">Assigned Amenities</span>
+                        <h4 id="aptModalHighlights">Slot P1-42 (EV)</h4>
+                    </div>
+                </div>
+                <p class="apt-modal-note">
+                    This unit record is digitally linked with NivaraConnect's automated billing ledger, guest pre-approval system, and direct admin complaint routing.
+                </p>
+                <div class="apt-modal-actions">
+                    <button class="btn-primary-golden" onclick="triggerConnectAdmin()">
+                        <span>Contact Unit Owner / Admin</span>
+                        <i class="fa-solid fa-envelope"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Complaint Registration Modal -->
+    <div class="modal-backdrop" id="complaintModal">
+        <div class="modal-container complaint-modal-box">
+            <button class="modal-close-btn" id="closeComplaintBtn"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header">
+                <div class="modal-crest"><i class="fa-solid fa-clipboard-list"></i></div>
+                <h3 class="modal-title">Lodge Maintenance Complaint</h3>
+                <p class="modal-desc">Direct ticket dispatch to Society Administrator & Technicians</p>
+            </div>
+            <form onsubmit="handleComplaintSubmit(event)">
+                <div class="form-group">
+                    <label>Complaint Type</label>
+                    <div class="input-container">
+                        <i class="fa-solid fa-wrench"></i>
+                        <select id="compCategory" required>
+                            <option value="Plumbing">Plumbing / Water Supply</option>
+                            <option value="Electrical">Electrical / Common Lighting</option>
+                            <option value="Elevator">Elevator / Lift Breakdown</option>
+                            <option value="Security">Security & Gate Issue</option>
+                            <option value="Sanitation">Cleanliness & Waste Disposal</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Your Apartment Flat No.</label>
+                    <div class="input-container">
+                        <i class="fa-solid fa-building"></i>
+                        <input type="text" placeholder="e.g. Tower B - 405" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Problem Description</label>
+                    <div class="input-container">
+                        <i class="fa-regular fa-message textarea-icon"></i>
+                        <textarea rows="3" placeholder="Describe the maintenance issue..." required></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit-golden">
+                    <span>Submit & Generate Ticket ID</span>
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Interactive Visitor QR Pass Modal -->
+    <div class="modal-backdrop" id="visitorModal">
+        <div class="modal-container visitor-modal-box">
+            <button class="modal-close-btn" id="closeVisitorBtn"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header">
+                <div class="modal-crest"><i class="fa-solid fa-qrcode"></i></div>
+                <h3 class="modal-title">Generate Digital Visitor Pass</h3>
+                <p class="modal-desc">Pre-authorize guest entry for Security Gate clearance</p>
+            </div>
+            <form onsubmit="handleVisitorSubmit(event)">
+                <div class="form-group">
+                    <label>Guest Full Name</label>
+                    <div class="input-container">
+                        <i class="fa-solid fa-user-plus"></i>
+                        <input type="text" placeholder="e.g. Amit Kumar" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Visitor Type</label>
+                    <div class="input-container">
+                        <i class="fa-solid fa-id-badge"></i>
+                        <select required>
+                            <option value="Guest">Personal Guest / Relative</option>
+                            <option value="Delivery">Delivery / Courier Partner</option>
+                            <option value="Cab">Cab / Taxi Entry</option>
+                            <option value="Service">Service Technician / Vendor</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Host Flat Number</label>
+                    <div class="input-container">
+                        <i class="fa-solid fa-house"></i>
+                        <input type="text" placeholder="e.g. Tower A - 802" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit-golden">
+                    <span>Generate Instant QR Entry Token</span>
+                    <i class="fa-solid fa-qrcode"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Scripts -->
+    <script src="background-fluid.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

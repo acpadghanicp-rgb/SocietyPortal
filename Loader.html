@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NivaraConnect</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: "DM Sans", sans-serif;
+}
+
+
+/* =========================================================
+   MAIN SCENE
+========================================================= */
+
+.scene {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            180deg,
+            #f4bd78 0%,
+            #e99b72 27%,
+            #a06d79 48%,
+            #4a5269 70%,
+            #18283d 100%
+        );
+
+    transition:
+        transform 1.6s cubic-bezier(.76,0,.18,1),
+        opacity 1.2s ease;
+}
+
+
+/* =========================================================
+   NIGHT TRANSITION
+========================================================= */
+
+.night {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(20,31,54,.15),
+            rgba(8,20,38,.86)
+        );
+
+    opacity: 0;
+
+    animation: nightFall 7s ease forwards;
+
+    pointer-events: none;
+}
+
+@keyframes nightFall {
+
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+
+/* =========================================================
+   SUN
+========================================================= */
+
+.sun {
+    position: absolute;
+
+    width: 155px;
+    height: 155px;
+
+    left: 50%;
+    top: 23%;
+
+    transform: translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    background: #ffe2a2;
+
+    box-shadow:
+        0 0 40px rgba(255,221,161,.8),
+        0 0 110px rgba(255,194,113,.35);
+
+    animation: sunset 7s ease forwards;
+}
+
+@keyframes sunset {
+
+    0% {
+        opacity: 1;
+        transform:
+            translate(-50%, -50%)
+            scale(1);
+    }
+
+    100% {
+        opacity: .08;
+        transform:
+            translate(-50%, 15%)
+            scale(.75);
+    }
+}
+
+
+/* =========================================================
+   STARS
+========================================================= */
+
+.stars {
+    position: absolute;
+    inset: 0;
+
+    opacity: 0;
+
+    animation: starsAppear 7s ease forwards;
+}
+
+.star {
+    position: absolute;
+
+    width: 2px;
+    height: 2px;
+
+    border-radius: 50%;
+
+    background: white;
+
+    box-shadow:
+        0 0 6px rgba(255,255,255,.9);
+
+    animation: twinkle 2.5s infinite alternate;
+}
+
+@keyframes starsAppear {
+
+    to {
+        opacity: .65;
+    }
+}
+
+@keyframes twinkle {
+
+    from {
+        opacity: .15;
+    }
+
+    to {
+        opacity: .95;
+    }
+}
+
+
+/* =========================================================
+   BRAND
+========================================================= */
+
+.brand {
+    position: absolute;
+
+    top: 42px;
+    left: 52px;
+
+    z-index: 20;
+
+    opacity: 0;
+
+    animation:
+        brandIn 1.4s .4s ease forwards;
+}
+
+.brand-name {
+    font-family: "Playfair Display", serif;
+
+    font-size: clamp(26px, 3vw, 38px);
+
+    color: white;
+
+    letter-spacing: .3px;
+}
+
+.brand-line {
+    width: 42px;
+    height: 2px;
+
+    margin-top: 8px;
+
+    background: rgba(255,255,255,.8);
+}
+
+.brand-tag {
+    margin-top: 8px;
+
+    color: rgba(255,255,255,.65);
+
+    font-size: 9px;
+
+    letter-spacing: 3px;
+
+    text-transform: uppercase;
+}
+
+@keyframes brandIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================================
+   CENTER INTRO
+========================================================= */
+
+.intro {
+    position: absolute;
+
+    left: 50%;
+    top: 14%;
+
+    transform: translateX(-50%);
+
+    width: 90%;
+
+    text-align: center;
+
+    z-index: 15;
+
+    opacity: 0;
+
+    animation:
+        introIn 1.5s .8s ease forwards;
+}
+
+.intro-small {
+    font-size: 10px;
+
+    letter-spacing: 5px;
+
+    text-transform: uppercase;
+
+    color: rgba(255,255,255,.7);
+
+    margin-bottom: 14px;
+}
+
+.intro h1 {
+    font-family: "Playfair Display", serif;
+
+    font-size: clamp(45px, 6vw, 76px);
+
+    font-weight: 500;
+
+    color: white;
+
+    letter-spacing: -1.5px;
+
+    text-shadow:
+        0 5px 35px rgba(0,0,0,.2);
+}
+
+.intro p {
+    margin-top: 12px;
+
+    color: rgba(255,255,255,.7);
+
+    font-size: 13px;
+
+    letter-spacing: .6px;
+}
+
+@keyframes introIn {
+
+    from {
+        opacity: 0;
+        transform:
+            translate(-50%, 20px);
+    }
+
+    to {
+        opacity: 1;
+        transform:
+            translate(-50%, 0);
+    }
+}
+
+
+/* =========================================================
+   DISTANT BUILDINGS
+========================================================= */
+
+.city {
+    position: absolute;
+
+    bottom: 28%;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 27%;
+
+    display: flex;
+
+    align-items: flex-end;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    opacity: .28;
+}
+
+.city-building {
+    position: relative;
+
+    width: 7%;
+
+    min-width: 55px;
+
+    background: #1b293b;
+
+    border-radius: 2px 2px 0 0;
+}
+
+
+/* =========================================================
+   MAIN APARTMENT
+========================================================= */
+
+.apartment {
+    position: absolute;
+
+    left: 50%;
+    bottom: 18%;
+
+    transform: translateX(-50%);
+
+    width: min(390px, 42vw);
+    height: 45%;
+
+    background:
+        linear-gradient(
+            90deg,
+            #172536,
+            #273a4f 50%,
+            #172535
+        );
+
+    border-radius: 4px 4px 0 0;
+
+    box-shadow:
+        0 25px 70px rgba(0,0,0,.35);
+
+    animation:
+        buildingRise 1.8s .3s cubic-bezier(.2,.8,.2,1)
+        forwards;
+
+    opacity: 0;
+}
+
+@keyframes buildingRise {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translate(-50%, 100px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translate(-50%, 0);
+    }
+}
+
+
+/* =========================================================
+   BUILDING ROOF
+========================================================= */
+
+.roof {
+    position: absolute;
+
+    top: -7px;
+    left: -6px;
+
+    width: calc(100% + 12px);
+
+    height: 8px;
+
+    background: #142335;
+
+    border-radius: 3px 3px 0 0;
+}
+
+
+/* =========================================================
+   WINDOWS
+========================================================= */
+
+.windows {
+    position: absolute;
+
+    left: 23px;
+    right: 23px;
+
+    top: 25px;
+    bottom: 25px;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(5, 1fr);
+
+    grid-template-rows:
+        repeat(6, 1fr);
+
+    gap: 11px;
+}
+
+.window {
+    position: relative;
+
+    overflow: hidden;
+
+    background: #0e1927;
+
+    border:
+        1px solid rgba(255,255,255,.04);
+
+    transition:
+        background .6s ease,
+        box-shadow .6s ease;
+}
+
+
+/* window reflection */
+
+.window::before {
+    content: "";
+
+    position: absolute;
+
+    left: 15%;
+    top: 0;
+
+    width: 20%;
+    height: 100%;
+
+    background: rgba(255,255,255,.03);
+}
+
+
+/* illuminated window */
+
+.window.lit {
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffe7a8,
+            #e7b76b
+        );
+
+    box-shadow:
+        0 0 13px rgba(255,210,115,.35),
+        inset 0 0 12px rgba(255,238,180,.55);
+}
+
+
+/* =========================================================
+   BALCONIES
+========================================================= */
+
+.balcony {
+    position: absolute;
+
+    left: 12px;
+    right: 12px;
+
+    height: 4px;
+
+    background: #172535;
+
+    opacity: .7;
+}
+
+
+/* =========================================================
+   GROUND
+========================================================= */
+
+.ground {
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 21%;
+
+    background:
+        linear-gradient(
+            180deg,
+            #1b2a3c,
+            #0e1a29
+        );
+
+    z-index: 4;
+}
+
+
+/* =========================================================
+   ROAD
+========================================================= */
+
+.road {
+    position: absolute;
+
+    z-index: 5;
+
+    left: 50%;
+    bottom: -5%;
+
+    transform: translateX(-50%);
+
+    width: 47%;
+    height: 32%;
+
+    background: #162536;
+
+    clip-path:
+        polygon(
+            38% 0,
+            62% 0,
+            100% 100%,
+            0 100%
+        );
+
+    box-shadow:
+        0 -15px 35px rgba(0,0,0,.25);
+}
+
+
+/* road center reflection */
+
+.road::after {
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+    top: 0;
+
+    width: 2px;
+    height: 100%;
+
+    transform: translateX(-50%);
+
+    background:
+        linear-gradient(
+            transparent,
+            rgba(255,220,145,.35),
+            transparent
+        );
+
+    opacity: .4;
+}
+
+
+/* =========================================================
+   SOCIETY GATE
+========================================================= */
+
+.gate {
+    position: absolute;
+
+    z-index: 10;
+
+    left: 50%;
+    bottom: 14%;
+
+    transform: translateX(-50%);
+
+    width: min(450px, 72vw);
+    height: 125px;
+}
+
+
+/* gate pillars */
+
+.pillar {
+    position: absolute;
+
+    bottom: 0;
+
+    width: 42px;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            #223548,
+            #3b4f62,
+            #1d2e40
+        );
+
+    box-shadow:
+        0 0 25px rgba(0,0,0,.35);
+}
+
+.pillar.left {
+    left: 0;
+}
+
+.pillar.right {
+    right: 0;
+}
+
+
+/* pillar caps */
+
+.pillar::before {
+    content: "";
+
+    position: absolute;
+
+    top: -7px;
+    left: -5px;
+
+    width: calc(100% + 10px);
+
+    height: 8px;
+
+    background: #405468;
+}
+
+
+/* gate top beam */
+
+.gate-top {
+    position: absolute;
+
+    left: 25px;
+    right: 25px;
+
+    top: 0;
+
+    height: 14px;
+
+    background: #354a5d;
+
+    box-shadow:
+        0 4px 15px rgba(0,0,0,.25);
+}
+
+
+/* gate opening */
+
+.gate-opening {
+    position: absolute;
+
+    left: 42px;
+    right: 42px;
+
+    top: 14px;
+    bottom: 0;
+
+    overflow: hidden;
+
+    background: #0d1825;
+}
+
+
+/* =========================================================
+   GATE LIGHTS
+========================================================= */
+
+.gate-light {
+    position: absolute;
+
+    bottom: 0;
+
+    width: 5px;
+
+    height: 0;
+
+    background: #ffd879;
+
+    box-shadow:
+        0 0 8px #ffd879,
+        0 0 20px rgba(255,213,121,.85);
+
+    animation:
+        gateLightUp 1.2s
+        cubic-bezier(.2,.8,.2,1)
+        forwards;
+}
+
+
+/*
+    The delays create the
+    bottom → top lighting effect.
+*/
+
+.gate-light:nth-child(1) {
+    left: 8%;
+    animation-delay: 2.6s;
+}
+
+.gate-light:nth-child(2) {
+    left: 18%;
+    animation-delay: 2.75s;
+}
+
+.gate-light:nth-child(3) {
+    left: 28%;
+    animation-delay: 2.9s;
+}
+
+.gate-light:nth-child(4) {
+    left: 38%;
+    animation-delay: 3.05s;
+}
+
+.gate-light:nth-child(5) {
+    left: 48%;
+    animation-delay: 3.2s;
+}
+
+.gate-light:nth-child(6) {
+    left: 58%;
+    animation-delay: 3.35s;
+}
+
+.gate-light:nth-child(7) {
+    left: 68%;
+    animation-delay: 3.5s;
+}
+
+.gate-light:nth-child(8) {
+    left: 78%;
+    animation-delay: 3.65s;
+}
+
+.gate-light:nth-child(9) {
+    left: 88%;
+    animation-delay: 3.8s;
+}
+
+
+@keyframes gateLightUp {
+
+    0% {
+        height: 0;
+        opacity: 0;
+    }
+
+    100% {
+        height: 100%;
+        opacity: .9;
+    }
+}
+
+
+/* =========================================================
+   FIREFLIES
+========================================================= */
+
+.fireflies {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 12;
+
+    pointer-events: none;
+}
+
+.firefly {
+    position: absolute;
+
+    width: 4px;
+    height: 4px;
+
+    border-radius: 50%;
+
+    background: #ffe6a4;
+
+    box-shadow:
+        0 0 7px #ffe6a4,
+        0 0 18px rgba(255,221,140,.8);
+
+    animation:
+        fireflyMove
+        var(--duration)
+        ease-in-out
+        infinite alternate;
+
+    animation-delay:
+        var(--delay);
+}
+
+@keyframes fireflyMove {
+
+    0% {
+        transform:
+            translate(0, 0);
+
+        opacity: .15;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        transform:
+            translate(
+                var(--move-x),
+                var(--move-y)
+            );
+
+        opacity: .25;
+    }
+}
+
+
+/* =========================================================
+   CONTINUE BUTTON
+========================================================= */
+
+.continue-wrap {
+    position: absolute;
+
+    z-index: 30;
+
+    left: 50%;
+    bottom: 5%;
+
+    transform: translateX(-50%);
+
+    opacity: 0;
+
+    animation:
+        buttonIn 1.2s 5.5s ease forwards;
+}
+
+.continue {
+    position: relative;
+
+    min-width: 190px;
+
+    padding: 15px 34px;
+
+    border:
+        1px solid rgba(255,255,255,.4);
+
+    border-radius: 50px;
+
+    background:
+        rgba(255,255,255,.08);
+
+    color: white;
+
+    font-family: "DM Sans", sans-serif;
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+    letter-spacing: 4px;
+
+    cursor: pointer;
+
+    backdrop-filter: blur(12px);
+
+    -webkit-backdrop-filter: blur(12px);
+
+    transition:
+        transform .35s ease,
+        background .35s ease,
+        box-shadow .35s ease;
+
+    overflow: hidden;
+}
+
+
+/* button shine */
+
+.continue::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -120%;
+
+    width: 70%;
+    height: 100%;
+
+    transform: skewX(-25deg);
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.25),
+            transparent
+        );
+
+    animation:
+        shine 4s 7s infinite;
+}
+
+@keyframes shine {
+
+    0% {
+        left: -120%;
+    }
+
+    35%,
+    100% {
+        left: 150%;
+    }
+}
+
+.continue:hover {
+
+    transform:
+        translateY(-3px);
+
+    background:
+        rgba(255,255,255,.15);
+
+    box-shadow:
+        0 12px 35px rgba(0,0,0,.25);
+}
+
+.continue:active {
+
+    transform:
+        translateY(0)
+        scale(.97);
+}
+
+@keyframes buttonIn {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translate(-50%, 20px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translate(-50%, 0);
+    }
+}
+
+
+/* =========================================================
+   SMALL FOOTER DETAIL
+========================================================= */
+
+.detail {
+    position: absolute;
+
+    right: 40px;
+    bottom: 38px;
+
+    z-index: 20;
+
+    color: rgba(255,255,255,.35);
+
+    font-size: 8px;
+
+    letter-spacing: 3px;
+
+    text-transform: uppercase;
+}
+
+
+/* =========================================================
+   ENTER TRANSITION
+========================================================= */
+
+.scene.entering {
+
+    transform:
+        scale(1.25)
+        translateY(-3%);
+
+    opacity: 0;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .brand {
+        left: 24px;
+        top: 25px;
+    }
+
+    .brand-name {
+        font-size: 25px;
+    }
+
+    .intro {
+        top: 17%;
+    }
+
+    .intro h1 {
+        font-size: 46px;
+    }
+
+    .intro p {
+        font-size: 12px;
+    }
+
+    .sun {
+        width: 105px;
+        height: 105px;
+    }
+
+    .apartment {
+        width: 235px;
+        height: 39%;
+
+        bottom: 19%;
+    }
+
+    .windows {
+        left: 14px;
+        right: 14px;
+        top: 18px;
+        bottom: 16px;
+
+        gap: 7px;
+    }
+
+    .gate {
+        width: 310px;
+        height: 92px;
+
+        bottom: 14%;
+    }
+
+    .road {
+        width: 68%;
+    }
+
+    .detail {
+        display: none;
+    }
+
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation-duration: .01ms !important;
+
+        animation-iteration-count: 1 !important;
+
+        transition-duration: .01ms !important;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="scene" id="scene">
+
+
+    <!-- SUN -->
+
+    <div class="sun"></div>
+
+
+    <!-- NIGHT -->
+
+    <div class="night"></div>
+
+
+    <!-- STARS -->
+
+    <div class="stars" id="stars"></div>
+
+
+    <!-- FIREFLIES -->
+
+    <div class="fireflies" id="fireflies"></div>
+
+
+    <!-- BRAND -->
+
+    <div class="brand">
+
+        <div class="brand-name">
+            NivaraConnect
+        </div>
+
+        <div class="brand-line"></div>
+
+        <div class="brand-tag">
+            Your community. Connected.
+        </div>
+
+    </div>
+
+
+    <!-- INTRO -->
+
+    <div class="intro">
+
+        <div class="intro-small">
+            Welcome Home
+        </div>
+
+        <h1>
+            NivaraConnect
+        </h1>
+
+        <p>
+            Bringing your community closer.
+        </p>
+
+    </div>
+
+
+    <!-- DISTANT CITY -->
+
+    <div class="city">
+
+        <div
+            class="city-building"
+            style="height:45%">
+        </div>
+
+        <div
+            class="city-building"
+            style="height:72%">
+        </div>
+
+        <div
+            class="city-building"
+            style="height:57%">
+        </div>
+
+        <div
+            class="city-building"
+            style="height:82%">
+        </div>
+
+        <div
+            class="city-building"
+            style="height:64%">
+        </div>
+
+        <div
+            class="city-building"
+            style="height:74%">
+        </div>
+
+    </div>
+
+
+    <!-- MAIN APARTMENT -->
+
+    <div class="apartment">
+
+        <div class="roof"></div>
+
+        <div
+            class="windows"
+            id="windows">
+        </div>
+
+    </div>
+
+
+    <!-- GROUND -->
+
+    <div class="ground"></div>
+
+
+    <!-- ROAD -->
+
+    <div class="road"></div>
+
+
+    <!-- SOCIETY GATE -->
+
+    <div class="gate">
+
+        <div class="pillar left"></div>
+
+        <div class="pillar right"></div>
+
+        <div class="gate-top"></div>
+
+        <div class="gate-opening">
+
+            <div class="gate-light"></div>
+            <div class="gate-light"></div>
+            <div class="gate-light"></div>
+            <div class="gate-light"></div>
+            <div class="gate-light"></div>
+            <div class="gate-light"></div>
+            <div class="gate-light"></div>
+            <div class="gate-light"></div>
+            <div class="gate-light"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- CONTINUE -->
+
+    <div class="continue-wrap">
+
+        <button
+            class="continue"
+            id="continueButton">
+
+            CONTINUE
+
+        </button>
+
+    </div>
+
+
+    <div class="detail">
+        NVC / COMMUNITY
+    </div>
+
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   APARTMENT WINDOWS
+========================================================= */
+
+const windows =
+    document.getElementById("windows");
+
+const windowCount = 30;
+
+for (
+    let i = 0;
+    i < windowCount;
+    i++
+) {
+
+    const windowElement =
+        document.createElement("div");
+
+    windowElement.className =
+        "window";
+
+    windows.appendChild(windowElement);
+}
+
+
+/* =========================================================
+   LIGHT APARTMENT WINDOWS
+========================================================= */
+
+const allWindows =
+    document.querySelectorAll(".window");
+
+
+allWindows.forEach((windowElement, index) => {
+
+    /*
+        Random delay makes it feel
+        like residents are returning home.
+    */
+
+    const delay =
+        2.8 + Math.random() * 3.8;
+
+    setTimeout(() => {
+
+        /*
+            Not every apartment is illuminated.
+        */
+
+        if (Math.random() > 0.22) {
+
+            windowElement.classList.add("lit");
+
+        }
+
+    }, delay * 1000);
+
+});
+
+
+/* =========================================================
+   CREATE STARS
+========================================================= */
+
+const stars =
+    document.getElementById("stars");
+
+for (let i = 0; i < 55; i++) {
+
+    const star =
+        document.createElement("div");
+
+    star.className = "star";
+
+    star.style.left =
+        Math.random() * 100 + "%";
+
+    star.style.top =
+        Math.random() * 60 + "%";
+
+    star.style.animationDelay =
+        Math.random() * 3 + "s";
+
+    stars.appendChild(star);
+}
+
+
+/* =========================================================
+   CREATE FIREFLIES
+========================================================= */
+
+const fireflies =
+    document.getElementById("fireflies");
+
+for (let i = 0; i < 20; i++) {
+
+    const firefly =
+        document.createElement("div");
+
+    firefly.className =
+        "firefly";
+
+    firefly.style.left =
+        Math.random() * 100 + "%";
+
+    firefly.style.top =
+        45 + Math.random() * 45 + "%";
+
+    firefly.style.setProperty(
+        "--duration",
+        (4 + Math.random() * 5) + "s"
+    );
+
+    firefly.style.setProperty(
+        "--delay",
+        (Math.random() * 4) + "s"
+    );
+
+    firefly.style.setProperty(
+        "--move-x",
+        (-25 + Math.random() * 50) + "px"
+    );
+
+    firefly.style.setProperty(
+        "--move-y",
+        (-30 - Math.random() * 60) + "px"
+    );
+
+    fireflies.appendChild(firefly);
+}
+
+
+/* =========================================================
+   CONTINUE BUTTON
+========================================================= */
+
+const scene =
+    document.getElementById("scene");
+
+const continueButton =
+    document.getElementById("continueButton");
+
+
+continueButton.addEventListener(
+    "click",
+    function() {
+        
+        // Start the exit animation
+        scene.classList.add("entering");
+        
+        // Wait for the animation to finish,
+        // then open the homepage
+        setTimeout(() => {
+            
+            window.location.href = "index.html";
+            
+        }, 1600);
+        
+    }
+);
+
+</script>
+
+</body>
+</html>
